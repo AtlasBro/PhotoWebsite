@@ -1,0 +1,41 @@
+import Navigation from '@/components/Navigation'
+import HeroCarousel from '@/components/HeroCarousel'
+import Image from 'next/image'
+
+export default function Home() {
+  // 在这里添加你的照片路径
+  const heroImages = [
+    '/images/photos/1.jpg',
+    '/images/photos/2.jpg',
+    '/images/photos/3.jpg',
+    '/images/photos/4.jpg',
+    '/images/photos/5.jpg',
+    '/images/photos/6.jpg',
+    '/images/photos/7.jpg',
+    '/images/photos/8.jpg',
+    '/images/photos/9.jpg',
+    '/images/photos/10.jpg',
+    '/images/photos/11.jpg',
+    '/images/photos/12.jpg',
+  ]
+
+  return (
+    <>
+      <Navigation />
+      <main className="md:ml-64 min-h-screen">
+        {/* Hero Section with Carousel */}
+        <section className="relative h-screen w-full pt-16 md:pt-0">
+          <HeroCarousel images={heroImages} />
+          <div></div>
+          <div className="absolute inset-0 bg-black/30 flex items-center justify-center z-10 pointer-events-none">
+            <div className="text-center text-white">
+              {/* <h2 className="text-5xl md:text-7xl font-light mb-4">摄影作品集</h2>
+              <p className="text-xl md:text-2xl font-light tracking-wide">Photography Portfolio</p> */}
+            </div>
+          </div>
+
+        </section>
+      </main>
+    </>
+  )
+}

@@ -13,7 +13,7 @@
 
 ## 技术栈
 
-- Next.js 16
+- Next.js 24
 - React 19
 - TypeScript
 - Tailwind CSS 4

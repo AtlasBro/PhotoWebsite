@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: '摄影作品集',
+  title: 'Siyu Tang',
   description: '个人摄影作品展示',
 }
 
