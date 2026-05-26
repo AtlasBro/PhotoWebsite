@@ -3,16 +3,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 export default function EchoesOfTheCosmosPage() {
-  const categories = [
-    { name: 'Atmosphere', slug: 'atmosphere' },
-    { name: 'Terrain', slug: 'terrain' },
-    { name: 'Oceans', slug: 'oceans' },
-    { name: 'Flora', slug: 'flora' },
-    { name: 'Minerals', slug: 'minerals' },
-    { name: 'Light', slug: 'light' },
-    { name: 'Artifacts', slug: 'artifacts' },
-    { name: 'Epochs', slug: 'epochs' },
-  ]
+  const photos = Array.from({ length: 30 }, (_, i) => ({
+    id: i + 1,
+    src: `/images/photos/echoes/echoes_${i + 1}.jpg`,
+    title: `Photo ${i + 1}`
+  }));
 
   return (
     <>
@@ -27,21 +22,27 @@ export default function EchoesOfTheCosmosPage() {
             {/* 添加系列描述 */}
           </p>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-7xl">
-            {categories.map((category) => (
-              <Link
-                key={category.slug}
-                href={`/projects/echoes-of-the-cosmos-in-the-familiar/${category.slug}`}
-                className="group"
-              >
-                <div className="aspect-square bg-gradient-to-br from-gray-300 to-gray-500 overflow-hidden">
-                  <div className="w-full h-full group-hover:scale-105 transition-transform duration-300 flex items-center justify-center text-white">
-                    <span className="text-xl font-light">{category.name}</span>
-                  </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl">
+            {photos.map((photo) => (
+              <div key={photo.id} className="group cursor-pointer">
+                <div className="aspect-[2/3] bg-gray-200 overflow-hidden">
+                  <Image
+                    src={photo.src}
+                    alt={photo.title}
+                    width={800}
+                    height={600}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
+
+          {photos.length === 0 && (
+            <div className="text-center text-gray-400 py-20">
+              暂无照片
+            </div>
+          )}
         </div>
       </main>
     </>
